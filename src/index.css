@@ -1,0 +1,464 @@
+:root {
+  --frame-bg: #0b0d12;
+  --frame-highlight: #1b1f2a;
+  --paper: #f1e6cf;
+  --ink: #2a2118;
+  --accent-amber: #f3c77a;
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--frame-bg);
+  color: var(--paper);
+  font-family: var(--font-serif);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+body.locked-scroll {
+  overflow: hidden;
+  height: 100vh;
+}
+
+/* Scroll timeline track */
+.scroll-track {
+  height: 700vh;
+  position: relative;
+  width: 100%;
+}
+
+/* Fixed viewport locked behind the train window */
+.window-viewport {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background-color: var(--frame-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Compartment window frame */
+.window-frame {
+  position: relative;
+  width: min(92vw, 1320px);
+  height: min(82vh, 780px);
+  border-radius: 26px;
+  border: 18px solid var(--frame-bg);
+  outline: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow:
+    inset 0 0 0 2px var(--frame-highlight),
+    inset 0 18px 40px rgba(0, 0, 0, 0.72),
+    0 32px 80px rgba(0, 0, 0, 0.85);
+  overflow: hidden;
+  background-color: #0a1020;
+  z-index: 2;
+}
+
+.window-frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: 10px;
+  box-shadow: inset 0 0 48px rgba(0, 0, 0, 0.55);
+  z-index: 8;
+}
+
+/* Draped compartment curtain */
+.curtain {
+  position: absolute;
+  top: -4%;
+  bottom: -4%;
+  width: 110px;
+  background: linear-gradient(
+    90deg,
+    #111520 0%,
+    #1b2030 28%,
+    #0e121b 56%,
+    #1d2233 82%,
+    #0b0d12 100%
+  );
+  box-shadow: 12px 0 28px rgba(0, 0, 0, 0.65);
+  pointer-events: none;
+  z-index: 12;
+  opacity: 0.94;
+  transform-origin: top center;
+  animation: curtain-sway 9s ease-in-out infinite;
+}
+
+@keyframes curtain-sway {
+  0%,
+  100% {
+    transform: skewX(0deg) translateX(0);
+  }
+  50% {
+    transform: skewX(0.6deg) translateX(2px);
+  }
+}
+
+/* Window-sill tea glass & steam */
+.tea-glass {
+  position: relative;
+  width: 34px;
+  height: 44px;
+  border-radius: 3px 3px 7px 7px;
+  border: 1.5px solid rgba(241, 230, 207, 0.45);
+  background: linear-gradient(
+    180deg,
+    rgba(241, 230, 207, 0.08) 0%,
+    rgba(241, 230, 207, 0.14) 28%,
+    rgba(198, 125, 58, 0.72) 32%,
+    rgba(130, 68, 28, 0.9) 100%
+  );
+  box-shadow:
+    inset 0 0 8px rgba(255, 224, 178, 0.18),
+    0 6px 14px rgba(0, 0, 0, 0.6);
+  z-index: 14;
+  animation: cup-vibrate 0.24s steps(2, end) infinite;
+}
+
+@keyframes cup-vibrate {
+  0% {
+    transform: translate(0, 0);
+  }
+  25% {
+    transform: translate(0.4px, -0.35px);
+  }
+  50% {
+    transform: translate(-0.35px, 0.3px);
+  }
+  75% {
+    transform: translate(0.25px, 0.35px);
+  }
+  100% {
+    transform: translate(0, 0);
+  }
+}
+
+.steam-wisp {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  width: 16px;
+  height: 36px;
+  margin-left: -8px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 50% 60%,
+    rgba(241, 230, 207, 0.32),
+    rgba(241, 230, 207, 0) 70%
+  );
+  filter: blur(3px);
+  pointer-events: none;
+  animation: steam-rise 3.4s ease-out infinite;
+}
+
+@keyframes steam-rise {
+  0% {
+    opacity: 0;
+    transform: translate(-2px, 0) scale(0.75);
+  }
+  25% {
+    opacity: 0.55;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(6px, -42px) scale(1.6);
+  }
+}
+
+/* Atmospheric mist blobs */
+.mist-blob {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(218, 226, 240, 0.22) 0%,
+    rgba(218, 226, 240, 0.08) 45%,
+    rgba(218, 226, 240, 0) 75%
+  );
+  filter: blur(22px);
+  pointer-events: none;
+  animation: mist-drift 18s ease-in-out infinite alternate;
+}
+
+@keyframes mist-drift {
+  0% {
+    transform: translate3d(-4%, -2%, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(5%, 3%, 0) scale(1.08);
+  }
+}
+
+/* Custom pointer ring */
+.custom-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid rgba(243, 199, 122, 0.65);
+  background: radial-gradient(
+    circle,
+    rgba(243, 199, 122, 0.16) 0%,
+    rgba(243, 199, 122, 0) 72%
+  );
+  pointer-events: none;
+  transform: translate3d(-50%, -50%, 0);
+  transition: width 0.18s ease, height 0.18s ease, border-color 0.18s ease;
+  z-index: 9999;
+}
+
+/* Fogged glass canvas & wipe controls */
+.fog-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 9;
+  touch-action: none;
+  cursor: grab;
+}
+
+.fog-canvas:active {
+  cursor: grabbing;
+}
+
+.wipe-hint {
+  position: absolute;
+  left: 50%;
+  bottom: 20%;
+  transform: translateX(-50%);
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(11, 13, 18, 0.72);
+  border: 1px solid rgba(241, 230, 207, 0.22);
+  color: var(--paper);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  pointer-events: none;
+  z-index: 15;
+}
+
+.wipe-toggle-btn {
+  position: absolute;
+  right: 20px;
+  bottom: 20px;
+  z-index: 16;
+  padding: 7px 12px;
+  border-radius: 6px;
+  background: rgba(11, 13, 18, 0.82);
+  border: 1px solid rgba(243, 199, 122, 0.45);
+  color: var(--accent-amber);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+}
+
+.wipe-toggle-btn:hover {
+  background: rgba(27, 31, 42, 0.94);
+}
+
+/* HUD bar */
+.hud-bar {
+  position: fixed;
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(92vw, 1320px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 8px 16px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  color: rgba(241, 230, 207, 0.86);
+  z-index: 25;
+  pointer-events: none;
+}
+
+.hud-bar button,
+.hud-bar a {
+  pointer-events: auto;
+}
+
+/* Station narrative card */
+.station-card {
+  position: fixed;
+  left: 50%;
+  bottom: 26px;
+  transform: translateX(-50%);
+  width: min(90vw, 480px);
+  padding: 16px 22px;
+  border-radius: 10px;
+  background: rgba(11, 13, 18, 0.84);
+  border: 1px solid rgba(243, 199, 122, 0.28);
+  backdrop-filter: blur(8px);
+  color: var(--paper);
+  z-index: 24;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.6);
+}
+
+/* Intro boarding overlay & railway ticket card */
+.intro-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: radial-gradient(
+    circle at 50% 45%,
+    rgba(22, 27, 42, 0.94) 0%,
+    rgba(11, 13, 18, 0.98) 72%
+  );
+}
+
+.ticket-card {
+  position: relative;
+  width: min(92vw, 440px);
+  padding: 28px 30px;
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid rgba(42, 33, 24, 0.28);
+  box-shadow:
+    0 24px 64px rgba(0, 0, 0, 0.72),
+    inset 0 0 0 6px rgba(42, 33, 24, 0.05);
+}
+
+/* Dawn finale overlay */
+.finale-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 35;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: radial-gradient(
+    circle at 50% 55%,
+    rgba(243, 199, 122, 0.2) 0%,
+    rgba(11, 13, 18, 0.76) 70%
+  );
+  backdrop-filter: blur(6px);
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .mist-blob,
+  .tea-glass,
+  .steam-wisp,
+  .curtain {
+    animation: none !important;
+  }
+
+  .custom-cursor {
+    transition: none;
+  }
+}
+
+/* Responsive rules: 1440px, 1024px, 390px */
+@media (max-width: 1440px) {
+  .window-frame {
+    width: min(92vw, 1200px);
+    height: min(82vh, 720px);
+  }
+}
+
+@media (max-width: 1024px) {
+  .window-frame {
+    width: 94vw;
+    height: 78vh;
+    border-width: 14px;
+    border-radius: 20px;
+  }
+
+  .curtain {
+    width: 78px;
+  }
+
+  .hud-bar {
+    width: 94vw;
+    font-size: 0.72rem;
+    padding: 6px 10px;
+  }
+
+  .station-card {
+    width: min(90vw, 420px);
+    padding: 14px 18px;
+  }
+}
+
+@media (max-width: 390px) {
+  .window-frame {
+    width: 96vw;
+    height: 72vh;
+    border-width: 10px;
+    border-radius: 16px;
+  }
+
+  .curtain {
+    width: 48px;
+  }
+
+  .tea-glass {
+    width: 28px;
+    height: 36px;
+  }
+
+  .hud-bar {
+    top: 10px;
+    width: 96vw;
+    font-size: 0.66rem;
+    gap: 8px;
+    padding: 6px 8px;
+  }
+
+  .station-card {
+    bottom: 14px;
+    width: 92vw;
+    padding: 12px 14px;
+  }
+
+  .ticket-card {
+    width: 94vw;
+    padding: 20px 18px;
+  }
+
+  .wipe-toggle-btn {
+    right: 12px;
+    bottom: 12px;
+    font-size: 0.66rem;
+  }
+}
